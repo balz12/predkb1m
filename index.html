@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Dadu Online 1D Besar Kecil</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#0f172a;
+    color:white;
+    text-align:center;
+    padding:20px;
+}
+h2{color:#22c55e}
+
+.box{
+    background:#1e293b;
+    padding:15px;
+    border-radius:10px;
+    width:250px;
+    margin:10px auto;
+}
+
+button{
+    padding:8px 12px;
+    border:none;
+    border-radius:5px;
+    margin:5px;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.kecil{background:#3b82f6;color:white;}
+.besar{background:#ef4444;color:white;}
+.roll{background:#22c55e;color:black;}
+
+.win{color:#22c55e}
+.lose{color:#ef4444}
+
+table{
+    width:95%;
+    margin:15px auto;
+    border-collapse:collapse;
+    font-size:13px;
+}
+th,td{
+    border-bottom:1px solid #333;
+    padding:5px;
+}
+</style>
+</head>
+<body>
+
+<h2>🎲 DADU ONLINE 1D</h2>
+
+<div class="box">
+    Pilih Prediksi:<br>
+    <button class="kecil" onclick="setPred('KECIL')">KECIL (1–3)</button>
+    <button class="besar" onclick="setPred('BESAR')">BESAR (4–6)</button>
+    <div id="pilih">Prediksi: -</div>
+    <button class="roll" onclick="rollDice()">ROLL DADU</button>
+</div>
+
+<div class="box">
+    🎯 Angka Keluar: <span id="angka">-</span><br>
+    📊 Status: <span id="status">-</span>
+</div>
+
+<table id="rekap">
+<tr><th>No</th><th>Pred</th><th>Angka</th><th>Status</th></tr>
+</table>
+
+<div class="box">
+    Win: <span id="win">0</span> |
+    Lose: <span id="lose">0</span> |
+    Rate: <span id="rate">0%</span>
+</div>
+
+<script>
+let pred="", no=1, win=0, lose=0;
+
+function setPred(p){
+    pred=p;
+    document.getElementById("pilih").innerText="Prediksi: "+p;
+}
+
+function rollDice(){
+    if(pred==="") return alert("Pilih BESAR atau KECIL dulu!");
+
+    let angka=Math.floor(Math.random()*6)+1;
+    document.getElementById("angka").innerText=angka;
+
+    let hasil = angka<=3 ? "KECIL":"BESAR";
+    let status = hasil===pred ? "WIN":"LOSE";
+
+    document.getElementById("status").innerHTML =
+        status==="WIN" ? "<span class='win'>WIN</span>" : "<span class='lose'>LOSE</span>";
+
+    if(status==="WIN") win++; else lose++;
+
+    let row=document.getElementById("rekap").insertRow();
+    row.innerHTML=`<td>${no++}</td><td>${pred}</td><td>${angka}</td>
+                   <td class='${status==="WIN"?"win":"lose"}'>${status}</td>`;
+
+    document.getElementById("win").innerText=win;
+    document.getElementById("lose").innerText=lose;
+    document.getElementById("rate").innerText=((win/(win+lose))*100).toFixed(1)+"%";
+}
+</script>
+
+</body>
+  </html>
